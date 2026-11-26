@@ -4,8 +4,15 @@ services:
   ntr-server:
     image: git.lan/ntr/ntr-server:latest
     user: "1000:1000"
-    env_file:
-      - .env
+    environment:
+      TASK_BACKEND: homeassistant
+      HA_URL: https://homeassistant.lan
+      HA_TODO_ENTITY: todo.default
+      HA_MANAGE_LISTS: "true"
+      HA_TOKEN_FILE: /data/secrets/ha-token
+      HA_CA_FILE: /data/certificates/homeassistant.lanCA.crt
+      HA_METADATA_FILE: /data/ha-metadata.json
+      HA_POLL_SECONDS: "10"
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
